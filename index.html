@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velvet — Analog Tape Degradation & Vintage Atmosphere VST3/AU by BorealSound</title>
+  <meta name="description" content="Velvet is a free stereo tape degradation, wow & flutter, stochastic dropout, and vintage hiss VST3/AU plugin for Windows and macOS by BorealSound (founded by Yan Siniauski).">
+  <meta name="keywords" content="Velvet VST3, Velvet AU, BorealSound, BorealStudio, Yan Siniauski, free tape plugin, wow flutter vst, lo-fi tape degradation">
+  <link rel="canonical" href="https://github.io">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Velvet — Analog Tape Degradation VST3/AU">
+  <meta property="og:description" content="Stereo magnetic tape saturation, wow & flutter, stochastic dropouts, and vintage noise processor for Windows & macOS. Freeware by BorealSound.">
+  <meta property="og:image" content="https://github.io">
+
+  <!-- Микроразметка SoftwareApplication для Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Velvet",
+    "operatingSystem": "Windows, macOS",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "BorealSound",
+      "founder": {
+        "@type": "Person",
+        "name": "Yan Siniauski",
+        "url": "https://github.io"
+      }
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0d0408;
+      --panel: #16070d;
+      --panel-hover: #1f0a13;
+      --border: #33101e;
+      --border-light: #4d182d;
+      --text: #ffe4ec;
+      --muted: #c994a8;
+      --dim: #8f4d66;
+      --accent: #ff2a6d;
+      --accent-dark: #e11d48;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      background-image: radial-gradient(circle at 50% 0%, #240b15 0%, #0d0408 65%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 840px; margin: 0 auto; padding: 64px 24px 80px; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    .top-nav a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .top-nav a:hover { color: var(--text); }
+
+    .hero { text-align: center; margin-bottom: 48px; }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255, 42, 109, 0.08);
+      border: 1px solid rgba(255, 42, 109, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      font-weight: 300;
+      letter-spacing: 0.16em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4b8cb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle { max-width: 580px; margin: 0 auto 32px; font-size: 1.06rem; color: var(--muted); }
+
+    .dl-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary { background: var(--accent-dark); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--panel-hover); border-color: var(--border-light); transform: translateY(-2px); }
+
+    .meta-note { font-size: 0.8rem; color: var(--dim); }
+
+    .showcase {
+      margin: 48px 0 60px;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .showcase img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 60px; }
+
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px; color: var(--text); }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    .install { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 48px; }
+    .install h2 { font-size: 1rem; margin-bottom: 12px; color: var(--text); }
+    .install ul { list-style: none; font-size: 0.9rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+    .install code { background: #260c17; padding: 2px 6px; border-radius: 5px; color: #ffe4ec; font-size: 0.84rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="top-nav">
+      <span>by <a id="studio-link" href="#" target="_blank" rel="noopener">BorealSound</a></span>
+      <a id="founder-top" href="#" target="_blank" rel="noopener">Founder: Yan Siniauski ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">Free VST3 & AU Effect · Windows & macOS</div>
+      <h1>Velvet</h1>
+      <p class="subtitle">
+        Stereo magnetic tape degradation and vintage atmosphere processor. Combines asymmetric saturation, dual-LFO pitch drift, stochastic tape dropouts, and dynamic hiss.
+      </p>
+
+      <div class="dl-group">
+        <a id="dl-win" href="#" class="btn btn-primary">Download for Windows (.vst3)</a>
+        <a id="dl-mac" href="#" class="btn btn-secondary">Download for macOS (VST3 & AU)</a>
+      </div>
+      <div class="meta-note">v1.0.0 · 64-bit VST3 / AU · Compatible with FL Studio, Ableton Live, Logic Pro, Reaper & Cubase</div>
+    </header>
+
+    <div class="showcase">
+      <img src="preview.png" alt="Velvet VST3/AU Plugin Interface by BorealSound">
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h3>WEAR (0% – 100%)</h3>
+        <p>Drives asymmetric tanh tape saturation and controls the frequency and depth of stochastic tape dropouts.</p>
+      </div>
+      <div class="card">
+        <h3>DRIFT (0% – 100%)</h3>
+        <p>Dual-LFO Wow & Flutter modulation with 3rd-order Lagrange interpolation for organic pitch instability.</p>
+      </div>
+      <div class="card">
+        <h3>TONE (200 Hz – 20 kHz)</h3>
+        <p>Smooth 1-pole low-pass filter designed to roll off brittle highs and warm up digital synths.</p>
+      </div>
+      <div class="card">
+        <h3>NOISE & MIX</h3>
+        <p>Blends envelope-following pink tape hiss and subtle analog dust/crackle with parallel dry/wet control.</p>
+      </div>
+    </section>
+
+    <section class="install">
+      <h2>Quick Installation</h2>
+      <ul>
+        <li><strong>Windows:</strong> Extract <code>Velvet.vst3</code> into <code>C:\Program Files\Common Files\VST3\</code> and rescan plugins in your DAW.</li>
+        <li><strong>macOS (Universal):</strong> Extract <code>Velvet.vst3</code> into <code>/Library/Audio/Plug-Ins/VST3/</code> and <code>Velvet.component</code> into <code>/Library/Audio/Plug-Ins/Components/</code>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 BorealSound · All rights reserved</span>
+      <span>Created by <a id="founder-bot" href="#" target="_blank" rel="noopener">Yan Siniauski (Синявский Ян)</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const gh = "https://github." + "com";
+    const site = "https://theyatree.github." + "io/";
+    document.getElementById("studio-link").href = gh + "/BorealSound";
+    document.getElementById("founder-top").href = site;
+    document.getElementById("founder-bot").href = site;
+    document.getElementById("dl-win").href = gh + "/BorealSound/Velvet/releases/download/v1.0.0/Velvet_Windows_VST3.zip";
+    document.getElementById("dl-mac").href = gh + "/BorealSound/Velvet/releases/download/v1.0.0/Velvet_macOS_VST3_AU.zip";
+  </script>
+
+</body>
+</html>
